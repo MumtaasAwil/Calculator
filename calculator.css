@@ -1,0 +1,152 @@
+/* ─────────────────────────────────────────────
+   RESET
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────────
+   PAGE / BACKGROUND
+───────────────────────────────────────────── */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 40% 40%, #1f1f1f 0%, #0d0d0d 100%);
+}
+
+/* ─────────────────────────────────────────────
+   CALCULATOR CARD
+───────────────────────────────────────────── */
+.calculator {
+  width: 300px;
+  background: #1c1c1e;
+  border-radius: 28px;
+  padding: 24px 20px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.7),
+    0 0 0 0.5px rgba(255, 255, 255, 0.04) inset;
+}
+
+/* ─────────────────────────────────────────────
+   DISPLAY
+───────────────────────────────────────────── */
+.display {
+  padding: 8px 8px 24px;
+  text-align: right;
+  min-height: 115px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Small expression line (e.g. "12 ×") */
+.expression {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.32);
+  letter-spacing: 0.4px;
+  min-height: 20px;
+  word-break: break-all;
+  transition: opacity 0.2s ease;
+}
+
+/* Main result number */
+.result {
+  font-size: 54px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: -2.5px;
+  line-height: 1;
+  word-break: break-all;
+  transition: font-size 0.15s ease, letter-spacing 0.15s ease;
+}
+
+/* Auto-shrink classes applied by JS */
+.result.medium {
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+.result.small {
+  font-size: 28px;
+  letter-spacing: 0px;
+}
+
+/* ─────────────────────────────────────────────
+   BUTTON GRID
+───────────────────────────────────────────── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ─────────────────────────────────────────────
+   BASE BUTTON
+───────────────────────────────────────────── */
+.btn {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #ffffff;
+  transition:
+    transform   0.1s  ease,
+    filter      0.12s ease,
+    box-shadow  0.12s ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Keyboard focus ring */
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.55);
+}
+
+/* ─────────────────────────────────────────────
+   NUMBER BUTTONS  (dark gray)
+───────────────────────────────────────────── */
+.btn.number {
+  background: #3a3a3c;
+}
+
+.btn.number:hover {
+  filter: brightness(1.28);
+}
+
+.btn.number:active,
+.btn.number.key-press {
+  transform: scale(0.90);
+  filter: brightness(0.70);
+}
+
+/* ─────────────────────────────────────────────
+   OPERATOR BUTTONS  (Signal Amber #FF6B00)
+───────────────────────────────────────────── */
+.btn.operator {
+  background: #FF6B00;
+  box-shadow: 0 4px 18px rgba(255, 107, 0, 0.28);
+}
+
+.btn.operator:hover {
+  filter: brightness(1.18);
+  box-shadow: 0 6px 28px rgba(255, 107, 0, 0.50);
+}
+
+.btn.operator:active,
+.btn.operator.key-press {
+  transform: scale(0.90);
+  filter: brightness(0.82);
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.18);
+}
